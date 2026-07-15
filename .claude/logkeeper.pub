@@ -1,0 +1,19 @@
+# logkeeper recipient public keys (this file is OPTIONAL)
+#
+# The LOGKEEPER_PUBKEY environment variable takes precedence over this file.
+# If you set LOGKEEPER_PUBKEY as an env var (e.g. a GitHub Codespaces secret;
+# multiple keys may be separated by spaces or newlines), you can leave this
+# file untouched — no edits needed.
+#
+# To use this file instead: one key per line. Lines starting with '#' are
+# ignored. For a team, add every member's public key (each member can then
+# decrypt with their own secret key).
+#
+# How to generate (on a trusted local machine):
+#   age-keygen -o ~/.config/age/logkeeper.txt
+# Paste the "age1..." PUBLIC key below. NEVER commit the secret key
+# (AGE-SECRET-KEY-...): keep it locally and in a password manager only.
+# If no valid key is found anywhere, logkeeper still saves plaintext
+# transcripts but skips the encrypted jsonl, and writes an error note to raw/.
+#
+# age1REPLACE_ME_WITH_YOUR_PUBLIC_KEY

@@ -1,0 +1,53 @@
+{
+  // logkeeper devcontainer: auto-installs Claude Code + dependencies.
+  //
+  // ZERO-EDIT SETUP (recommended): instead of editing this file, define these
+  // GitHub Codespaces secrets (Settings > Codespaces > Secrets), scoped to
+  // your project repos. Secrets are injected as environment variables:
+  //   LOGKEEPER_REPO    = "owner/claude-logs"   (private logs repo)
+  //   LOGKEEPER_PUBKEY  = "age1..."             (your age public key)
+  //   LOGKEEPER_GH_TOKEN = a fine-grained PAT with contents:write on the logs
+  //                       repo. The default Codespaces token can only access
+  //                       the current repo, so pushing to a separate logs repo
+  //                       needs either this token or the repositories block
+  //                       below. Name it LOGKEEPER_GH_TOKEN, NOT GH_TOKEN — a
+  //                       secret named GH_TOKEN is used by gh/git for every
+  //                       operation and will break pushes to your working repo.
+  //
+  // ALTERNATIVE: if you prefer not to create a PAT, uncomment the
+  // "customizations" block below and replace the repo name literally.
+  //
+  // IMPORTANT — this block CANNOT read LOGKEEPER_REPO or any env var. GitHub
+  // reads it server-side at codespace-creation time, before the container (and
+  // thus any environment variable) exists. The repo name here MUST be a
+  // literal "owner/name" — a "${LOGKEEPER_REPO}" placeholder would be treated
+  // as a literal repo name and fail. This is the one place in this project
+  // where the env-var approach does not work; that is exactly why the PAT
+  // route above is the recommended zero-edit path.
+  //
+  // Also note: this block only takes effect for codespaces created AFTER it is
+  // committed. Existing codespaces (even after a rebuild) keep their original
+  // token scope — you must create a new codespace. On creation, GitHub shows a
+  // one-click prompt on github.com to authorize write access to the logs repo.
+  "name": "project-with-logkeeper",
+  // Lightweight base — fast first build. To get the full GitHub Codespaces
+  // toolchain (many languages/runtimes preinstalled) at the cost of a slower
+  // first build, swap this for "mcr.microsoft.com/devcontainers/universal:2"
+  // (see "Choosing a base image" in the README).
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {},
+    "ghcr.io/anthropics/devcontainer-features/claude-code:1": {},
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  // "customizations": {
+  //   "codespaces": {
+  //     "repositories": {
+  //       "YOUR_GITHUB_USERNAME/claude-logs": {
+  //         "permissions": { "contents": "write" }
+  //       }
+  //     }
+  //   }
+  // },
+  "postCreateCommand": "bash .devcontainer/setup.sh"
+}
